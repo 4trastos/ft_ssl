@@ -6,7 +6,22 @@
 # include <stdlib.h>
 # include <stdio.h>
 
+# define    KEY 42
+
+/*  STRUCTS */
+
+typedef struct s_ssl
+{
+    char    *command;
+    char    *flag;
+    char    *string;
+    int     file;
+}   t_ssl;
+
+
+
 /*  FUNCTIONS   */
-int main(int argc, char **argv);
+int     main(int argc, char **argv);
+void    ft_error(int numb, char *argv, char *str);
 
 #endif

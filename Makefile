@@ -3,16 +3,17 @@ CC = gcc
 CFLAGS = -Wall -Werror -Wextra -g3 -fsanitize=address
 RM = rm -f
 
-SRC = src/main.c
+SRC = src/main.c \
+	error/error.c
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
 %.o: %.c
-	$(CC) $(OBJ) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	$(RM) $(OBJ)
