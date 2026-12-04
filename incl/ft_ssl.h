@@ -5,6 +5,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <stdio.h>
+# include <fcntl.h>
 
 # define    KEY 42
 
@@ -16,6 +17,7 @@ typedef struct s_ssl
     char    *flag;
     char    *string;
     int     file;
+    int     read_bytes;
 }   t_ssl;
 
 

@@ -1,10 +1,9 @@
 NAME = ft_ssl
 CC = gcc
-CFLAGS = -Wall -Werror -Wextra -g3 -fsanitize=address
+CFLAGS = -Wall -Werror -Wextra -g3 #-fsanitize=address
 RM = rm -f
 
-SRC = src/main.c \
-	error/error.c
+SRC = src/main.c error/error.c aux/aux.c
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
