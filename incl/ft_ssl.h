@@ -18,6 +18,7 @@ typedef struct s_ssl
     char    *string;
     int     file;
     int     read_bytes;
+    int     valid;
 }   t_ssl;
 
 
@@ -25,5 +26,6 @@ typedef struct s_ssl
 /*  FUNCTIONS   */
 int     main(int argc, char **argv);
 void    ft_error(int numb, char *argv, char *str);
+void    ft_argcheck(int *valid, char **argv);
 
 #endif

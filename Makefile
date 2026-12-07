@@ -3,7 +3,7 @@ CC = gcc
 CFLAGS = -Wall -Werror -Wextra -g3 #-fsanitize=address
 RM = rm -f
 
-SRC = src/main.c error/error.c aux/aux.c
+SRC = src/main.c error/error.c aux/aux.c src/comflag.c
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
