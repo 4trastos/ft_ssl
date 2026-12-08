@@ -26,6 +26,11 @@ typedef struct s_ssl
 /*  FUNCTIONS   */
 int     main(int argc, char **argv);
 void    ft_error(int numb, char *argv, char *str);
-void    ft_argcheck(int *valid, char **argv);
+void    ft_argcheck(t_ssl *ssl, char **argv);
+
+/*  AUXILIARS    */
+int     ft_strcmp(char *str1, char *str2);
+int     ft_strlen(char *str);
+char    *ft_strcpy(char *dest, char *src, int len);
 
 #endif

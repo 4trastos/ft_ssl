@@ -14,26 +14,51 @@ int main(int argc, char **argv)
     ssl = malloc(sizeof(t_ssl));
     if (!ssl)
         return (2);
+    
+    ft_argcheck(ssl, argv);
+    if (!ssl->valid)
+    {
+        free(ssl);
+        ft_error(2, argv[0], argv[1]);
+        return (1);
+    }
+
     ssl->read_bytes = read(0, buffer, sizeof(buffer));
+
     if (ssl->read_bytes < 0)
     {
         free(ssl);
         return(2);
     }
-    buffer[ssl->read_bytes] = '\0';
-    ssl->string = malloc(ssl->read_bytes + 1);
-    if (!ssl->string)
+
+    if (ssl->read_bytes > 0)
     {
-        free(ssl);
+        buffer[ssl->read_bytes] = '\0';
+        ssl->string = malloc(ssl->read_bytes + 1);
+        if (!ssl->string)
+        {
+            free(ssl);
+            return(2);
+        }
+    
+        for (int i = 0; i < ssl->read_bytes; i++)
+            ssl->string[i] = buffer[i];
+        
+        ssl->string[ssl->read_bytes] = '\0';
+        printf("He pasado por read\n");
+    }
+    else if (ssl->read_bytes == 0 && argc == 2)
+        ssl->string = argv[2];
+    else
+    {
+        ft_error(3, argv[1], NULL);
+        free(ssl->command);
         return(2);
     }
-
-    for (int i = 0; i < ssl->read_bytes; i++)
-        ssl->string[i] = buffer[i];
     
-    ssl->string[ssl->read_bytes] = '\0';
-    printf("Esto contiene stdin: ( %s ) y este es el comando: ( %s )\n", ssl->string, argv[1]);
-
+    printf("Comando: ( %s )  String: ( %s )\n", ssl->command, ssl->string);
+    
+    free(ssl->command);
     free(ssl->string);
     free(ssl);
     return (0);
