@@ -9,6 +9,17 @@ int ft_strlen(char *str)
     return (i);
 }
 
+void    ft_free(t_ssl *ssl)
+{
+    if (ssl)
+    {
+        free(ssl->command);
+        free(ssl->string);
+        free(ssl);
+    }
+    ssl = NULL;
+}
+
 int ft_strcmp(char *str1, char *str2)
 {
     int len_one = ft_strlen(str1);

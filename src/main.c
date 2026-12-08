@@ -24,6 +24,7 @@ int main(int argc, char **argv)
     }
 
     ssl->read_bytes = read(0, buffer, sizeof(buffer));
+    printf("Bytes leidos: ( %d )\n",ssl->read_bytes);
 
     if (ssl->read_bytes < 0)
     {
@@ -58,8 +59,6 @@ int main(int argc, char **argv)
     
     printf("Comando: ( %s )  String: ( %s )\n", ssl->command, ssl->string);
     
-    free(ssl->command);
-    free(ssl->string);
-    free(ssl);
+    ft_free(ssl);
     return (0);
 }
